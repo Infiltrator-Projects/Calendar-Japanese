@@ -50,7 +50,7 @@ def epoch():
 
 
 def check_requirements():
-    missing = [x for x in ("gcc", "make", "pkg-config", "dpkg", "dpkg-deb", "readelf", "strip", "jq", "ps2pdf", "iconv", "fold") if not shutil.which(x)]
+    missing = [x for x in ("gcc", "make", "pkg-config", "dpkg", "dpkg-deb", "readelf", "strip") if not shutil.which(x)]
     dependencies = MANIFEST["build_dependencies"]
     if not missing and dependencies:
         if subprocess.run(["pkg-config", "--exists", *dependencies]).returncode:
@@ -67,7 +67,7 @@ def ensure_requirements(provision):
     if os.geteuid() != 0:
         command = ["sudo", "--", *command]
     run([*command, "update"])
-    packages = ["build-essential", "binutils", "pkg-config", "python3", "jq", "ghostscript"]
+    packages = ["build-essential", "binutils", "pkg-config", "python3"]
     if "glib-2.0" in MANIFEST["build_dependencies"]:
         packages.append("libglib2.0-dev")
     if "icu-i18n" in MANIFEST["build_dependencies"]:
@@ -139,6 +139,7 @@ def runtime_dependencies(library):
 
 def build_deb(profile, output, jobs):
     ensure_requirements(False)
+    run(["bash", "common/tools/check-temporal-inputs.sh"])
     library, flags = compile_provider(profile, jobs)
     arch = run(["dpkg", "--print-architecture"], capture=True).strip()
     package_version = VERSION + ("+native1" if profile != "portable" else "")

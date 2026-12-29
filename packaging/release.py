@@ -154,7 +154,9 @@ def build_deb(profile, output, jobs):
         documentation = stage / DOCUMENTATION
         documentation.parent.mkdir(parents=True)
         guide = documentation
-        run(["bash", str(ROOT / "common/calendar-tools/guide.sh"), str(guide)])
+        run(["bash", "common/tools/check-temporal-inputs.sh"])
+        shutil.copyfile(ROOT / "docs/GUIDE.pdf", guide)
+        guide.chmod(0o644)
         # Source/PGO/LTO/hash evidence lives in Debian control metadata only.
         # Runtime package contract: exactly one native SO and one PDF.
         # Development documents, translations, scripts and tests must not ship.

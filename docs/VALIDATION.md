@@ -1,3 +1,5 @@
+> Historical notes for the previous implementation at `303bc3278ffd`. See the [current build and test](../README.md#build-and-test).
+
 # Japanese Imperial Era Calendar — copy validation
 
 ## Completed checks

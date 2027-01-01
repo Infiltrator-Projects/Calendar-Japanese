@@ -23,3 +23,7 @@ The portable resource is `build/Japanese Imperial Era Calendar.so`. Use `make de
 ## Model boundary
 
 There is no succession forecast. New eras require an issued name, precise start and a new stable code. The pre-1873 projection cannot reconstruct a Japanese lunisolar record.
+
+## Installed files
+
+The portable and native packages install `/System/Libraries/Calendars/Japanese Imperial Era.so` and `/System/Resources/Manuals/Calendars/Japanese Imperial Era.pdf`. The package identifier remains `calendar-japanese`.

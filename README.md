@@ -2,9 +2,9 @@
 
 The Japanese nengō changes with the era. Modern era years advance each January, including when accession occurs mid-year. Japan adopted the Western solar calendar in 1873. The early Meiji boundary below is a Gregorian alignment used for conversion.
 
-The InfiltratorOS calendar resource `japanese` implements the rules in the [Japanese Imperial Era Calendar manual](docs/GUIDE.pdf). The PDF includes the historical convention, calculations, numerical limits, worked examples, vocabulary, public interface, reconstruction procedure, tests and sources.
+The InfiltratorOS calendar resource `japanese` implements the rules in the [Japanese Imperial Era Calendar manual](docs/GUIDE.pdf). The PDF includes the historical convention, calculations, numerical limits, worked examples, vocabulary, public interface, reconstruction procedure and tests.
 
-- [History, cultural use, regional variants and annotated sources](docs/HISTORY.md) · also in the [manual](docs/GUIDE.pdf#page=13) from page 13
+- [History, cultural use and regional variants](docs/HISTORY.md) · also in the [manual](docs/GUIDE.pdf#page=13) from page 13
 - [Source history](SOURCE.md)
 
 ## Build and verify
